@@ -117,13 +117,17 @@ function UpscaylSteps({
         <input
           type="checkbox"
           className="toggle"
-          defaultChecked={batchMode}
-          onClick={() => {
+          checked={batchMode}
+          onChange={(event) => {
+            const nextBatchMode = event.target.checked;
             if (!rememberOutputFolder) {
               setOutputPath("");
             }
             setProgress("");
-            setBatchMode((oldValue) => !oldValue);
+            if (nextBatchMode) {
+              setDoubleUpscayl(false);
+            }
+            setBatchMode(nextBatchMode);
           }}
         ></input>
         <p
